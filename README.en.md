@@ -16,8 +16,8 @@ The project solves the main problem of a "Secret Santa" organizer: data collecti
 - [📜 Scripts](#-scripts)
 - [✨ Features](#-features)
 - [🛠️ Technologies](#️-technologies)
-- [🔄 Workflow (Manual)](#-workflow-manual)
 - [⚙️ Configuration](#️-configuration)
+- [🔄 Workflow (Manual)](#-workflow-manual)
 - [🌐 Deploy to GitHub Pages (Manual)](#-deploy-to-github-pages-manual)
 - [🌐 GitHub Actions Automation](#-github-actions-automation)
 - [📁 Project Structure](#-project-structure)
@@ -76,6 +76,35 @@ npm run dev
 - **ESLint** — linting
 - **Husky + lint-staged** — pre-commit hooks
 
+## ⚙️ Configuration
+
+### External Links (`src/data/externalLinks.ts`)
+
+```typescript
+EXTERNAL_LINKS = {
+  'community': {
+    url: 'COMMUNITY_LINK',           // Link to community for contacting admins
+    text: 'LINK_TEXT'                // displayed link text
+  },
+  'santa_form': {
+    url: 'GOOGLE_FORM_LINK',         // Link to form
+  },
+};
+```
+
+### Feature Flags (`src/features/features.ts`)
+
+```bash
+# interactive stage change, recommended
+npm run stage 
+
+# Generated content
+# FEATURES = { 
+#   IN_SERVICE: false,  // true — show maintenance message
+#   SANTA_READY: true,  // true — show results, false — show form
+# }
+```
+
 ## 🔄 Workflow (Manual)
 
 ### 1. Data Collection
@@ -119,35 +148,6 @@ npm run build
 ```
 Build is created in `docs/` folder for GitHub Pages.
 
-## ⚙️ Configuration
-
-### External Links (`src/data/externalLinks.ts`)
-
-```typescript
-EXTERNAL_LINKS = {
-  'community': {
-    url: 'COMMUNITY_LINK',           // Link to community for contacting admins
-    text: 'LINK_TEXT'                // displayed link text
-  },
-  'santa_form': {
-    url: 'GOOGLE_FORM_LINK',         // Link to form
-  },
-};
-```
-
-### Feature Flags (`src/features/features.ts`)
-
-```bash
-# interactive stage change, recommended
-npm run stage 
-
-# Generated content
-# FEATURES = { 
-#   IN_SERVICE: false,  // true — show maintenance message
-#   SANTA_READY: true,  // true — show results, false — show form
-# }
-```
-
 ## 🌐 Deploy to GitHub Pages (Manual)
 
 1. Build the project:
@@ -172,13 +172,16 @@ The repository has several workflows configured:
 3. **Deploy to GitHub Pages** — on push to `main`
 
 For auto-export to work, you'll need GitHub Secrets:
-- `CSV_SHEET_ID` — contains Google spreadsheet ID with responses.  
+- `CSV_SHEET_ID` — secret, contains Google spreadsheet ID with responses.  
   Get the table id from your table's link `https://docs.google...sheets/d/<table id here>/...`
 
 ## 📁 Project Structure
 
 ```
 random-santa/
+├── .github/                 # Github Actions
+│   ├── actions/
+│   └── workflows/
 ├── src/
 │   ├── containers/          # React components
 │   │   ├── CopyToClipboard/ # Copy to clipboard
